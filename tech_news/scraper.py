@@ -1,8 +1,11 @@
 # Requisito 1
 
+import html
 import time
 
 import requests
+
+import parsel
 
 
 def fetch(url):
@@ -28,8 +31,18 @@ def fetch(url):
 
 # Requisito 2
 def scrape_updates(html_content):
-    """Seu código deve vir aqui"""
-    raise NotImplementedError
+    # Fazendo o parsing do conteúdo HTML com Parsel
+    page = parsel.Selector(html)
+    
+    # Buscando todos os links de notícias nos cards, ignorando o destaque
+    links = page.css('a[href^="https://blog.betrybe.com"]::attr(href)').getall()
+    
+    # Se não encontrar nenhum link, retorna lista vazia
+    if not links:
+        return []
+    
+    # Exclui o link da notícia em destaque (primeiro item da lista)
+    return links[1:]
 
 
 # Requisito 3

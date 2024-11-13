@@ -9,4 +9,5 @@
         "-l 79"
     ],
     "python.formatting.provider": "black"
+    "editor.formatOnSave": true
 }
