@@ -4,6 +4,7 @@ import time
 
 import requests
 
+
 def fetch(url):
     # Definindo o cabeçalho com o User-Agent requerido
     headers = {"user-agent": "Fake user-agent"}
@@ -23,7 +24,6 @@ def fetch(url):
     except requests.exceptions.Timeout:
         # Retorna None em caso de timeout
         return None
-
 
 
 # Requisito 2
