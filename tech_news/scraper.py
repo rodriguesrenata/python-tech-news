@@ -36,7 +36,9 @@ def scrape_updates(html_content):
     links = page.css(
         'a[href^="https://blog.betrybe.com"]::attr(href)'
     ).getall()
-    return links[1:] if len(links) > 1 else []
+    if links:
+        return links[1:]  # Retorna todos, exceto o primeiro
+    return []
 
 
 # Requisito 3
