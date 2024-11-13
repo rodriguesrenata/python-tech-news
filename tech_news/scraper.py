@@ -1,6 +1,5 @@
 # Requisito 1
 
-import html
 import time
 
 import requests
