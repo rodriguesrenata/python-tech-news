@@ -35,13 +35,11 @@ def scrape_updates(html_content):
     page = parsel.Selector(html)
     # Buscando todos os links de notícias nos cards, ignorando o destaque
     links = page.css(
-    'a[href^="https://blog.betrybe.com"]::attr(href)'
+        'a[href^="https://blog.betrybe.com"]::attr(href)'
     ).getall()
-    
     # Se não encontrar nenhum link, retorna lista vazia
     if not links:
         return []
-    
     # Exclui o link da notícia em destaque (primeiro item da lista)
     return links[1:]
 
