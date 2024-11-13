@@ -32,7 +32,7 @@ def fetch(url):
 # Requisito 2
 def scrape_updates(html_content):
     # Fazendo o parsing do conteúdo HTML com Parsel
-    page = parsel.Selector(html)
+    page = parsel.Selector(html_content)
     # Buscando todos os links de notícias nos cards, ignorando o destaque
     links = page.css(
         'a[href^="https://blog.betrybe.com"]::attr(href)'
