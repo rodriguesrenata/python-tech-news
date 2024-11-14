@@ -41,8 +41,12 @@ def scrape_updates(html_content):
 
 # Requisito 3
 def scrape_next_page_link(html_content):
-    """Seu código deve vir aqui"""
-    raise NotImplementedError
+    # Cria um seletor Parsel a partir do conteúdo HTML
+    selector = parsel.Selector(html_content)
+    # Extrai o link da próxima página usando o seletor CSS correto
+    next_page_link = selector.css("a.next.page-numbers::attr(href)").get()
+    # Retorna o link encontrado ou None, se não houver link
+    return next_page_link
 
 
 # Requisito 4
