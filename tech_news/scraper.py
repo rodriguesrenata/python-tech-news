@@ -52,27 +52,20 @@ def scrape_next_page_link(html_content):
 # Requisito 4
 def scrape_news(html_content):
     selector = parsel.Selector(html_content)
-    
     # Extraindo cada um dos campos solicitados
-    url = selector.css("meta[property='og:url']::attr(content)").get()  # URL da notícia
-    
-    title = selector.css("h1.post-title::text").get().strip()  # Título da notícia
-    
-    timestamp = selector.css("time.entry-date::attr(datetime)").get()  # Data no formato ISO, vamos converter para dd/mm/AAAA
-    
-    writer = selector.css("span.author a::text").get()  # Nome do autor
-    
+    url = selector.css("meta[property='og:url']::attr(content)").get()
+    title = selector.css("h1.post-title::text").get().strip()
+    timestamp = selector.css("time.entry-date::attr(datetime)").get()
+    writer = selector.css("span.author a::text").get()
     reading_time_text = selector.css("span.reading-time::text").get()
-    reading_time = int(reading_time_text.split()[0]) if reading_time_text else 0  # Tempo de leitura em minutos
-    
-    summary = selector.css("div.entry-content p::text").get().strip()  # Primeiro parágrafo como resumo
-    
-    category = selector.css("a.category-style span::text").get()  # Categoria da notícia
-
+    reading_time = int(
+        reading_time_text.split()[0]
+    ) if reading_time_text else 0
+    summary = selector.css("div.entry-content p::text").get().strip()
+    category = selector.css("a.category-style span::text").get()
     # Convertendo a data para o formato dd/mm/AAAA
     if timestamp:
         timestamp = timestamp[:10].replace("-", "/")[::-1]
-
     # Retornando o dicionário com os dados estruturados
     return {
         "url": url,
