@@ -34,11 +34,9 @@ def scrape_updates(html_content):
     page = parsel.Selector(html_content)
     # Buscando todos os links de notícias nos cards, ignorando o dest.
     links = page.css(
-        'a[href^="https://blog.betrybe.com"]::attr(href)'
+        "a.cs-overlay-link::attr(href)"
     ).getall()
-    if links:
-        return links[1:]  # Retorna todos, exceto o primeiro
-    return []
+    return links if links else []
 
 
 # Requisito 3
