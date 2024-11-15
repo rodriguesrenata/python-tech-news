@@ -62,7 +62,8 @@ def scrape_news(html_content: str) -> dict:
         "h1.hero-title::text").get() else ""
     timestamp = selector.css("li.meta-date::text").get() or ""
     writer = selector.css("a.url.fn.n::text").get().strip() or ""
-    reading_time_text = selector.css("li.meta-reading-time::text").get() or "5 minutos de leitura"
+    reading_time_text = selector.css(
+        "li.meta-reading-time::text").get() or "5 minutos de leitura"
     reading_time = int(re.search(r"\d+", reading_time_text).group())
 
     category = selector.css("span.label::text").get() or ""
