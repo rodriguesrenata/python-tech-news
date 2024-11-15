@@ -56,34 +56,40 @@ def scrape_news(html: str) -> dict:
     selector = parsel.Selector(text=html)
     # Extrai a URL (link canônico)
     url = selector.css('link[rel="canonical"]::attr(href)').get() or ""
-    # Extrai o título (title) e remove espaços extras
-    title = selector.css(
-        "h1.hero-title::text"
-    ).get().strip() if selector.css("h1.hero-title::text") else ""
-    # Extrai a data (timestamp) e ajusta para o formato correto
-    timestamp = selector.css(
-      "li.meta-date::text"
-     ).get().strip() if selector.css("li.meta-date::text") else ""
-    if timestamp: timestamp = re.sub(
-        r"(\d{2})/(\d{2})/(\d{4})", r"\1/\2/\3", timestamp)
+    # Extrai o título (title)
+    title = selector.css("h1.hero-title::text").get()
+    if title:
+        title = title.strip()
+    else:
+        title = ""
+    # Extrai a data (timestamp)
+    timestamp = selector.css("li.meta-date::text").get()
+    if timestamp:
+        timestamp = timestamp.strip()
+        timestamp = re.sub(r"(\d{2})/(\d{2})/(\d{4})", r"\1/\2/\3", timestamp)
+        timestamp = ""
     # Extrai o nome do autor (writer)
-    writer = selector.css(
-        "a.url.fn.n::text"
-    ).get().strip() if selector.css("a.url.fn.n::text") else ""
-    # Extrai o tempo de leitura e converte para inteiro
+    writer = selector.css("a.url.fn.n::text").get()
+    if writer:
+        writer = writer.strip()
+    else:
+        writer = ""
+    # Extrai o tempo de leitura (reading_time)
     reading_time = selector.css("li.meta-reading-time::text").get()
-    if reading_time: reading_time = int(re.search(
-        r'\d+', reading_time.strip()
-    ).group())
-    else: reading_time = 0
-    # Extrai o sumário (summary) do primeiro parágrafo
-    summary = ''.join(selector.css(
-        "div.entry-content > p:first-of-type *::text"
-    ).getall()).strip() or ""
+    if reading_time:
+        reading_time = int(re.search(r'\d+', reading_time.strip()).group())
+    else:
+        reading_time = 0
+    # Extrai o sumário (summary)
+    summary = ''.join(selector.css("div.entry-content > p:first-of-type *::text").getall()).strip()
+    if not summary:
+        summary = ""
     # Extrai a categoria (category)
-    category = selector.css(
-        "span.label::text"
-    ).get().strip() if selector.css("span.label::text") else ""
+    category = selector.css("span.label::text").get()
+    if category:
+        category = category.strip()
+    else:
+        category = ""
     # Retorna o dicionário com todos os dados
     return {
         "url": url,
