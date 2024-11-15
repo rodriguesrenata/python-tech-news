@@ -64,22 +64,18 @@ def scrape_news(html: str) -> dict:
     timestamp = selector.css(
       "li.meta-date::text"
      ).get().strip() if selector.css("li.meta-date::text") else ""
-    if timestamp:
-        timestamp = re.sub(
-        r"(\d{2})/(\d{2})/(\d{4})", r"\1/\2/\3", timestamp
-    )
+    if timestamp: timestamp = re.sub(
+        r"(\d{2})/(\d{2})/(\d{4})", r"\1/\2/\3", timestamp)
     # Extrai o nome do autor (writer)
     writer = selector.css(
         "a.url.fn.n::text"
     ).get().strip() if selector.css("a.url.fn.n::text") else ""
     # Extrai o tempo de leitura e converte para inteiro
     reading_time = selector.css("li.meta-reading-time::text").get()
-    if reading_time:
-        reading_time = int(re.search(
+    if reading_time: reading_time = int(re.search(
         r'\d+', reading_time.strip()
-    ).group())  # Pega apenas o número
-    else:
-        reading_time = 0
+    ).group())
+    else: reading_time = 0
     # Extrai o sumário (summary) do primeiro parágrafo
     summary = ''.join(selector.css(
         "div.entry-content > p:first-of-type *::text"
