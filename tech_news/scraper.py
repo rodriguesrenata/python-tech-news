@@ -1,12 +1,12 @@
-# Requisito 1
-
 import time
 
 import requests
 
 import parsel
 
+from bs4 import BeautifulSoup
 
+# Requisito 1
 def fetch(url):
     # Definindo o cabeçalho com o User-Agent requerido
     headers = {"user-agent": "Fake user-agent"}
@@ -50,26 +50,27 @@ def scrape_next_page_link(html_content):
 
 
 # Requisito 4
-def scrape_news(html_content):
-    selector = parsel.Selector(html_content)
-    # Extraindo cada um dos campos solicitados
-    url = selector.css("meta[property='og:url']::attr(content)").get()
-    title = selector.css("h1.post-title::text").get().strip()
-    title = title.strip() if title else None
-    timestamp_iso = selector.css("time.entry-date::attr(datetime)").get()
-    timestamp = timestamp_iso[:10].replace(
-      "-", "/")[::-1] if timestamp_iso else None
-    writer = selector.css("span.author a::text").get()
-    writer = writer.strip() if writer else None
-    reading_time_text = selector.css("span.reading-time::text").get()
-    reading_time = int(
-        reading_time_text.split()[0]
-    ) if reading_time_text else None
-    summary = selector.css("div.entry-content p::text").get().strip()
-    summary = summary.strip() if summary else None
-    category = selector.css("a.category-style span::text").get()
-    category = category.strip() if category else None
-    # Retornando o dicionário com os dados estruturados
+def scrape_news(html: str) -> dict:
+    # Cria o objeto BeautifulSoup a partir do conteúdo HTML
+    soup = BeautifulSoup(html, 'html.parser')
+    # Extrair URL
+    url = soup.find('h1', class_='hero-title').find('a')['href']
+    # Extrair título
+    title = soup.find('h1', class_='hero-title').get_text().strip()
+    # Extrair data (timestamp)
+    timestamp = soup.find('li', class_='meta-date').get_text().strip()
+    # Extrair autor (writer)
+    writer = soup.find('a', class_='url fn n').get_text().strip()
+    # Extrair tempo de leitura (reading_time)
+    reading_time_text = soup.find(
+        'li', class_='meta-reading-time'
+    ).get_text().strip()
+    reading_time = int(reading_time_text.split()[0])
+    # Extrair sumário (summary)
+    summary = soup.find('a', rel='bookmark').get_text().strip()
+    # Extrair categoria (category)
+    category = soup.find('span', class_='label').get_text().strip()
+    # Retorna o dicionário com os dados extraídos
     return {
         "url": url,
         "title": title,
@@ -77,9 +78,8 @@ def scrape_news(html_content):
         "writer": writer,
         "reading_time": reading_time,
         "summary": summary,
-        "category": category
+        "category": category,
     }
-
 
 # Requisito 5
 def get_tech_news(amount):
