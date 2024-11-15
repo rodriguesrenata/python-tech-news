@@ -57,7 +57,8 @@ def scrape_news(html_content):
     title = selector.css("h1.post-title::text").get().strip()
     title = title.strip() if title else None
     timestamp_iso = selector.css("time.entry-date::attr(datetime)").get()
-    timestamp = timestamp_iso[:10].replace("-", "/")[::-1] if timestamp_iso else None
+    timestamp = timestamp_iso[:10].replace(
+      "-", "/")[::-1] if timestamp_iso else None
     writer = selector.css("span.author a::text").get()
     writer = writer.strip() if writer else None
     reading_time_text = selector.css("span.reading-time::text").get()
