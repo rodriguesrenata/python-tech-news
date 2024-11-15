@@ -4,8 +4,6 @@ import requests
 
 import parsel
 
-from bs4 import BeautifulSoup
-
 import re
 
 
@@ -54,30 +52,43 @@ def scrape_next_page_link(html_content):
 
 # Requisito 4
 def scrape_news(html: str) -> dict:
-    # Cria o objeto BeautifulSoup a partir do conteúdo HTML
-    soup = BeautifulSoup(html, 'html.parser')
-    # Extrair URL
-    url = soup.find('link', rel='canonical')['href']
-    # Extrair título
-    title = soup.find('h1', class_='hero-title').get_text().strip()
-    # Extrair data (timestamp)
-    timestamp = soup.find('li', class_='meta-date').get_text().strip()
-    # Extrair autor (writer)
-    writer = soup.find('a', class_='url fn n').get_text().strip()
-    # Extrair tempo de leitura (reading_time) usando regex
-    reading_time_text = soup.find(
-        'li', class_='meta-reading-time'
-    ).get_text().strip()
-    reading_time = int(re.search(
-        r'\d+', reading_time_text
-    ).group()) if reading_time_text else 0
-    # Extrair sumário (summary) com base no primeiro parágrafo
-    summary = ''.join(soup.select(
-        'div.entry-content > p:first-of-type *::text'
-    )).strip()
-    # Extrair categoria (category)
-    category = soup.find('span', class_='label').get_text().strip()
-    # Retorna o dicionário com os dados extraídos
+    # Inicializa o selector com o conteúdo HTML
+    selector = parsel.Selector(text=html)
+    # Extrai a URL (link canônico)
+    url = selector.css('link[rel="canonical"]::attr(href)').get() or ""
+    # Extrai o título (title) e remove espaços extras
+    title = selector.css(
+        "h1.hero-title::text"
+    ).get().strip() if selector.css("h1.hero-title::text") else ""
+    # Extrai a data (timestamp) e ajusta para o formato correto
+    timestamp = selector.css(
+      "li.meta-date::text"
+     ).get().strip() if selector.css("li.meta-date::text") else ""
+    if timestamp:
+        timestamp = re.sub(
+        r"(\d{2})/(\d{2})/(\d{4})", r"\1/\2/\3", timestamp
+    )
+    # Extrai o nome do autor (writer)
+    writer = selector.css(
+        "a.url.fn.n::text"
+    ).get().strip() if selector.css("a.url.fn.n::text") else ""
+    # Extrai o tempo de leitura e converte para inteiro
+    reading_time = selector.css("li.meta-reading-time::text").get()
+    if reading_time:
+        reading_time = int(re.search(
+        r'\d+', reading_time.strip()
+    ).group())  # Pega apenas o número
+    else:
+        reading_time = 0
+    # Extrai o sumário (summary) do primeiro parágrafo
+    summary = ''.join(selector.css(
+        "div.entry-content > p:first-of-type *::text"
+    ).getall()).strip() or ""
+    # Extrai a categoria (category)
+    category = selector.css(
+        "span.label::text"
+    ).get().strip() if selector.css("span.label::text") else ""
+    # Retorna o dicionário com todos os dados
     return {
         "url": url,
         "title": title,
@@ -85,7 +96,7 @@ def scrape_news(html: str) -> dict:
         "writer": writer,
         "reading_time": reading_time,
         "summary": summary,
-        "category": category,
+        "category": category
     }
 
 
