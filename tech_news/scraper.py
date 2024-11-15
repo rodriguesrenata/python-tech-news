@@ -6,6 +6,7 @@ import parsel
 
 from bs4 import BeautifulSoup
 
+
 # Requisito 1
 def fetch(url):
     # Definindo o cabeçalho com o User-Agent requerido
