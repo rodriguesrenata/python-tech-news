@@ -6,6 +6,8 @@ import parsel
 
 from bs4 import BeautifulSoup
 
+import re
+
 
 # Requisito 1
 def fetch(url):
@@ -55,20 +57,24 @@ def scrape_news(html: str) -> dict:
     # Cria o objeto BeautifulSoup a partir do conteúdo HTML
     soup = BeautifulSoup(html, 'html.parser')
     # Extrair URL
-    url = soup.find('h1', class_='hero-title').find('a')['href']
+    url = soup.find('link', rel='canonical')['href']
     # Extrair título
     title = soup.find('h1', class_='hero-title').get_text().strip()
     # Extrair data (timestamp)
     timestamp = soup.find('li', class_='meta-date').get_text().strip()
     # Extrair autor (writer)
     writer = soup.find('a', class_='url fn n').get_text().strip()
-    # Extrair tempo de leitura (reading_time)
+    # Extrair tempo de leitura (reading_time) usando regex
     reading_time_text = soup.find(
         'li', class_='meta-reading-time'
     ).get_text().strip()
-    reading_time = int(reading_time_text.split()[0])
-    # Extrair sumário (summary)
-    summary = soup.find('a', rel='bookmark').get_text().strip()
+    reading_time = int(re.search(
+        r'\d+', reading_time_text
+    ).group()) if reading_time_text else 0
+    # Extrair sumário (summary) com base no primeiro parágrafo
+    summary = ''.join(soup.select(
+        'div.entry-content > p:first-of-type *::text'
+    )).strip()
     # Extrair categoria (category)
     category = soup.find('span', class_='label').get_text().strip()
     # Retorna o dicionário com os dados extraídos
