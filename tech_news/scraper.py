@@ -51,30 +51,22 @@ def scrape_next_page_link(html_content):
 
 
 # Requisito 4
-def scrape_news(html: str) -> dict:
-    selector = parsel.Selector(text=html)
-    # Extração dos dados com o selector
-    url = selector.css('link[rel="canonical"]::attr(href)').get() or ""
-    title = selector.css("h1.hero-title::text").get(default="").strip()
-    timestamp = selector.css("li.meta-date::text").get(default="").strip()
-    writer = selector.css("a.url.fn.n::text").get(default="").strip()
-    reading_time_text = selector.css("li.meta-reading-time::text").get(
-        default="5 minutos de leitura"
-    )
-    reading_time = int(re.search(r'\d+', reading_time_text).group())
-    summary = ''.join(
-        selector.css("div.entry-content > p:first-of-type *::text").getall()
-    ).strip() or ""
-    category = selector.css("span.label::text").get(default="").strip()
-    # Retorna o dicionário com os dados coletados
+def scrape_news(html_content: str) -> dict:
+    selector = parsel.Selector(text=html_content)
+    summary = ''.join(selector.css(
+        "div.entry-content > p:first-of-type *::text"
+    ).getall()).strip() or ""
+
     return {
-        "url": url,
-        "title": title,
-        "timestamp": timestamp,
-        "writer": writer,
-        "reading_time": reading_time,
+        "url": selector.css('link[rel="canonical"]::attr(href)').get() or "",
+        "title": selector.css("h1.hero-title::text").get().strip() or "",
+        "timestamp": selector.css("li.meta-date::text").get() or "",
+        "writer": selector.css("a.url.fn.n::text").get().strip() or "",
+        "reading_time": int(re.search(r"\d+", selector.css(
+            "li.meta-reading-time::text"
+        ).get(default="5 minutos de leitura")).group() or 0),
         "summary": summary,
-        "category": category
+        "category": selector.css("span.label::text").get() or ""
     }
 
 
