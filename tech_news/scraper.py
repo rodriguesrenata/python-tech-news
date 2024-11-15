@@ -55,17 +55,19 @@ def scrape_news(html_content):
     # Extraindo cada um dos campos solicitados
     url = selector.css("meta[property='og:url']::attr(content)").get()
     title = selector.css("h1.post-title::text").get().strip()
-    timestamp = selector.css("time.entry-date::attr(datetime)").get()
+    title = title.strip() if title else None
+    timestamp_iso = selector.css("time.entry-date::attr(datetime)").get()
+    timestamp = timestamp_iso[:10].replace("-", "/")[::-1] if timestamp_iso else None
     writer = selector.css("span.author a::text").get()
+    writer = writer.strip() if writer else None
     reading_time_text = selector.css("span.reading-time::text").get()
     reading_time = int(
         reading_time_text.split()[0]
-    ) if reading_time_text else 0
+    ) if reading_time_text else None
     summary = selector.css("div.entry-content p::text").get().strip()
+    summary = summary.strip() if summary else None
     category = selector.css("a.category-style span::text").get()
-    # Convertendo a data para o formato dd/mm/AAAA
-    if timestamp:
-        timestamp = timestamp[:10].replace("-", "/")[::-1]
+    category = category.strip() if category else None
     # Retornando o dicionário com os dados estruturados
     return {
         "url": url,
