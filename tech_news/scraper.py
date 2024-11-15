@@ -56,17 +56,25 @@ def scrape_news(html_content: str) -> dict:
     summary = ''.join(selector.css(
         "div.entry-content > p:first-of-type *::text"
     ).getall()).strip() or ""
+    # Captura dos dados no HTML
+    url = selector.css('link[rel="canonical"]::attr(href)').get()
+    title = selector.css("h1.hero-title::text").get().strip() if selector.css(
+        "h1.hero-title::text").get() else ""
+    timestamp = selector.css("li.meta-date::text").get() or ""
+    writer = selector.css("a.url.fn.n::text").get().strip() or ""
+    reading_time_text = selector.css("li.meta-reading-time::text").get() or "5 minutos de leitura"
+    reading_time = int(re.search(r"\d+", reading_time_text).group())
+
+    category = selector.css("span.label::text").get() or ""
 
     return {
-        "url": selector.css('link[rel="canonical"]::attr(href)').get() or "",
-        "title": selector.css("h1.hero-title::text").get().strip() or "",
-        "timestamp": selector.css("li.meta-date::text").get() or "",
-        "writer": selector.css("a.url.fn.n::text").get().strip() or "",
-        "reading_time": int(re.search(r"\d+", selector.css(
-            "li.meta-reading-time::text"
-        ).get(default="5 minutos de leitura")).group() or 0),
+        "url": url or "",
+        "title": title,
+        "timestamp": timestamp,
+        "writer": writer,
+        "reading_time": reading_time,
         "summary": summary,
-        "category": selector.css("span.label::text").get() or ""
+        "category": category
     }
 
 
