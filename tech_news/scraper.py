@@ -7,12 +7,8 @@ import parsel
 import re
 
 from tech_news.database import create_news
-from tech_news.scraper import (
-    fetch,
-    scrape_updates,
-    scrape_next_page_link,
-    scrape_news,
-)
+
+
 
 # Requisito 1
 def fetch(url):
@@ -100,6 +96,6 @@ def get_tech_news(n: int):
 
     # Insere as notícias coletadas no banco de dados
     create_news(news_collected)
-
+    
     # Retorna as notícias coletadas
     return news_collected
