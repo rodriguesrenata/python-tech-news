@@ -9,7 +9,6 @@ import re
 from tech_news.database import create_news
 
 
-
 # Requisito 1
 def fetch(url):
     # Definindo o cabeçalho com o User-Agent requerido
@@ -77,25 +76,20 @@ def scrape_news(html_content: str) -> dict:
 def get_tech_news(n: int):
     news_collected = []
     url = "https://blog.betrybe.com/"
-
     while len(news_collected) < n:
         html_content = fetch(url)
         updates = scrape_updates(html_content)
-
         for update_url in updates:
             if len(news_collected) >= n:
                 break
             news_html = fetch(update_url)
             news_data = scrape_news(news_html)
             news_collected.append(news_data)
-
         # Avança para a próxima página
         url = scrape_next_page_link(html_content)
         if not url:  
             break
-
     # Insere as notícias coletadas no banco de dados
     create_news(news_collected)
-    
     # Retorna as notícias coletadas
     return news_collected
