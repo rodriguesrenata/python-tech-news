@@ -87,9 +87,8 @@ def get_tech_news(n: int):
             news_collected.append(news_data)
         # Avança para a próxima página
         url = scrape_next_page_link(html_content)
-        if not url:  
-            break
-    # Insere as notícias coletadas no banco de dados
+        if not url: break
+        # Insere as notícias coletadas no banco de dados
     create_news(news_collected)
     # Retorna as notícias coletadas
     return news_collected
