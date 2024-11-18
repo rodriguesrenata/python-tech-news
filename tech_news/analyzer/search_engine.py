@@ -22,7 +22,6 @@ def search_by_date(date):
     except ValueError:
         # Levanta exceção se a data for inválida
         raise ValueError("Data inválida")
-    
     # Busca notícias no banco com a data convertida
     news = db.news.find({"timestamp": parsed_date})
     # Retorna uma lista de tuplas com título e URL
@@ -30,6 +29,10 @@ def search_by_date(date):
 
 
 # Requisito 9
-def search_by_category(category):
-    """Seu código deve vir aqui"""
-    raise NotImplementedError
+def search_by_category(category: str):
+    # Consulta no banco de dados para buscar notícias pela categoria
+    news = db.news.find({"category": {"$regex": category, "$options": "i"}})
+    # Busca insensível a maiúsculas/minúsculas
+
+    # Retorna a lista de tuplas com título e URL
+    return [(new["title"], new["url"]) for new in news]
