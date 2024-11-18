@@ -23,8 +23,10 @@ def test_reading_plan_group_news():
     # Definindo o resultado esperado
     expected_result = {
         "readable": [
-            {"chosen_news": [("Notícia 2", 3)], "unfilled_time": 0},  # Deveria preencher o tempo restante com a notícia
-            {"chosen_news": [("Notícia 1", 4)], "unfilled_time": 3},  # Notícia que ocupa 4 minutos com 3 restantes
+            {"chosen_news": [(
+                "Notícia 2", 3)], "unfilled_time": 0},
+            {"chosen_news": [(
+                "Notícia 1", 4)], "unfilled_time": 3},
         ],
         "unreadable": [
             ("Notícia 3", 10),
