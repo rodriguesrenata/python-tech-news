@@ -10,6 +10,8 @@ mock_news = [
         {"title": "Notícia 4", "reading_time": 15},
         {"title": "Notícia 5", "reading_time": 12},
     ]
+
+
 def test_reading_plan_group_news():
     # Teste de exceção com tempo inválido
     with pytest.raises(
