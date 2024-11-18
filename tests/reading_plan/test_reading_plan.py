@@ -1,7 +1,8 @@
-import pytest
-from requests import patch
-from unittest.mock import patch
 from tech_news.analyzer.reading_plan import ReadingPlanService  # noqa: F401, E261, E501
+from tech_news.analyzer.reading_plan import ReadingPlanService
+#from requests import patch
+from unittest.mock import patch
+import pytest
 
 
 # Dados de mock para o teste
@@ -39,4 +40,3 @@ def test_reading_plan_group_news():
 
         # Validando o resultado esperado com o retorno da função
         assert result == expected_result
-        
