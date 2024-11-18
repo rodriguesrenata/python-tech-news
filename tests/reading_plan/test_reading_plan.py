@@ -4,7 +4,7 @@ from tech_news.analyzer.reading_plan import ReadingPlanService  # noqa: F401, E2
 
 
 def test_reading_plan_group_news():
-     # Mock para a função find_news
+    # Mock para a função find_news
     mock_news = [
         {"title": "Notícia 1", "reading_time": 4},
         {"title": "Notícia 2", "reading_time": 3},
@@ -15,13 +15,19 @@ def test_reading_plan_group_news():
 
     with patch("tech_news.database.find_news", return_value=mock_news):
         # Cenário 1: Parâmetro inválido
-        with pytest.raises(ValueError, match="Valor 'available_time' deve ser maior que zero"):
+        with pytest.raises(
+            ValueError, match="Valor 'available_time' deve ser maior que zero"
+        ):
             ReadingPlanService.group_news_for_available_time(0)
-        
-        with pytest.raises(ValueError, match="Valor 'available_time' deve ser maior que zero"):
+
+        with pytest.raises(
+            ValueError, match="Valor 'available_time' deve ser maior que zero"
+        ):
             ReadingPlanService.group_news_for_available_time(-1)
-        
-        with pytest.raises(ValueError, match="Valor 'available_time' deve ser maior que zero"):
+
+        with pytest.raises(
+            ValueError, match="Valor 'available_time' deve ser maior que zero"
+        ):
             ReadingPlanService.group_news_for_available_time("abc")
 
         # Cenário 2: Retorno válido
