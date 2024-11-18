@@ -1,6 +1,7 @@
 from tech_news.database import db
 from datetime import datetime
 
+
 # Requisito 7
 def search_by_title(title: str):
     # Converte o título para min. e case insensitive
@@ -24,7 +25,6 @@ def search_by_date(date: str):
 
     # Consulta no bd para buscar notícias pela data convertida
     news = db.news.find({"date": parsed_date})
-
     # Retorna a lista de tuplas com título e URL 
     return [(new["title"], new["url"]) for new in news]
 
