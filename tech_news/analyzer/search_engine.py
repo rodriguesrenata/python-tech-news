@@ -29,6 +29,7 @@ def search_by_date(date: str):
     return [(new["title"], new["url"]) for new in news]
 
 
+
 # Requisito 9
 def search_by_category(category):
     """Seu código deve vir aqui"""
