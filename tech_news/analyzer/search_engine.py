@@ -16,16 +16,16 @@ def search_by_title(title: str):
 
 
 # Requisito 8
-def search_by_date(date: str):
+def search_by_date(date):
     try:
         # Converte a data para o formato esperado no banco: DD/MM/YYYY
         parsed_date = datetime.strptime(date, "%Y-%m-%d").strftime("%d/%m/%Y")
     except ValueError:
         # Levanta exceção se a data for inválida
         raise ValueError("Data inválida")
-
+    
     # Busca notícias no banco com a data convertida
-    news = search_news({"date": parsed_date})
+    news = db.news.find({"timestamp": parsed_date})
     # Retorna uma lista de tuplas com título e URL
     return [(new["title"], new["url"]) for new in news]
 

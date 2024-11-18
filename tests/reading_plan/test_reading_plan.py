@@ -46,3 +46,4 @@ def test_reading_plan_group_news():
 
         # Validando o resultado esperado com o retorno da função
         assert result == expected_result
+        
