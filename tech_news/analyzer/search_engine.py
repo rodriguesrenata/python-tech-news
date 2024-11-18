@@ -1,4 +1,5 @@
 from tech_news.database import db
+from tech_news.database import search_news
 from datetime import datetime
 
 
@@ -17,15 +18,15 @@ def search_by_title(title: str):
 # Requisito 8
 def search_by_date(date: str):
     try:
-        # Tenta converter a data para o formato correto (DD/MM/YYYY)
+        # Converte a data para o formato esperado no banco: DD/MM/YYYY
         parsed_date = datetime.strptime(date, "%Y-%m-%d").strftime("%d/%m/%Y")
     except ValueError:
-        # Lança uma exceção caso a data seja inválida
+        # Levanta exceção se a data for inválida
         raise ValueError("Data inválida")
 
-    # Consulta no bd para buscar notícias pela data convertida
-    news = db.news.find({"date": parsed_date})
-    # Retorna a lista de tuplas com título e URL
+    # Busca notícias no banco com a data convertida
+    news = search_news({"date": parsed_date})
+    # Retorna uma lista de tuplas com título e URL
     return [(new["title"], new["url"]) for new in news]
 
 
