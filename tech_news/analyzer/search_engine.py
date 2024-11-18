@@ -2,8 +2,7 @@ from tech_news.database import db
 
 
 # Requisito 7
-def search_by_title(title):
-   def search_by_title(title: str):
+def search_by_title(title: str):
     # Converte o título para min. e case insensitive
     title = title.lower()
 
