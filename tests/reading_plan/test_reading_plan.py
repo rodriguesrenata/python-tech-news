@@ -1,6 +1,5 @@
 from tech_news.analyzer.reading_plan import ReadingPlanService  # noqa: F401, E261, E501
-from tech_news.analyzer.reading_plan import ReadingPlanService
-#from requests import patch
+# from requests import patch
 from unittest.mock import patch
 import pytest
 
@@ -17,7 +16,9 @@ mock_news = [
 
 def test_reading_plan_group_news():
     # Testando a exceção se o valor de available_time for menor ou igual a zero
-    with pytest.raises(ValueError, match="Valor 'available_time' deve ser maior que zero"):
+    with pytest.raises(
+        ValueError, match="Valor 'available_time' deve ser maior que zero"
+        ):
         ReadingPlanService.group_news_for_available_time(-1)
 
     # Definindo o resultado esperado
@@ -42,3 +43,4 @@ def test_reading_plan_group_news():
 
         # Validando o resultado esperado com o retorno da função
         assert result == expected_result
+        
