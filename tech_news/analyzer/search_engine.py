@@ -25,7 +25,7 @@ def search_by_date(date: str):
 
     # Consulta no bd para buscar notícias pela data convertida
     news = db.news.find({"date": parsed_date})
-    # Retorna a lista de tuplas com título e URL 
+    # Retorna a lista de tuplas com título e URL
     return [(new["title"], new["url"]) for new in news]
 
 
