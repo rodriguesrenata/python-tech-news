@@ -1,5 +1,4 @@
 from tech_news.database import db
-from tech_news.database import search_news
 from datetime import datetime
 
 
