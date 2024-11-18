@@ -21,29 +21,27 @@ def test_reading_plan_group_news():
 
     # Resultado esperado
     expected_result = {
-        "readable": [
-            {
-                "chosen_news": [
-                    ("Notícia 2", 3),
-                    ("Notícia 1", 4)
-                ],
-                "unfilled_time": 3,
-            },
-            {
-                "chosen_news": [
-                    ("Notícia 3", 10)
-                ],
-                "unfilled_time": 0,
-            },
-        ],
-        "unreadable": [
-            ("Notícia 4", 15),
-            ("Notícia 5", 12),
-        ],
+    "readable": [
+        {
+            "chosen_news": [
+                ("Notícia 1", 4),
+                ("Notícia 2", 3),
+            ],
+            "unfilled_time": 3,
+        },
+        {
+            "chosen_news": [
+                ("Notícia 3", 10)
+            ],
+            "unfilled_time": 0,
+        },
+    ],
+    "unreadable": [
+        ("Notícia 4", 15),
+        ("Notícia 5", 12),
+    ],
     }
-
     # Mock e teste do resultado
     with patch('tech_news.database.find_news', return_value=mock_news):
         result = ReadingPlanService.group_news_for_available_time(10)
         assert result == expected_result
-        
