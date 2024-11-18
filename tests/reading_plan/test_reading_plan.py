@@ -15,7 +15,9 @@ mock_news = [
 
 def test_reading_plan_group_news():
     # Teste para parâmetro inválido
-    with pytest.raises(ValueError, match="Valor 'available_time' deve ser maior que zero"):
+    with pytest.raises(
+        ValueError, match="Valor 'available_time' deve ser maior que zero"
+    ):
         ReadingPlanService.group_news_for_available_time(-1)
 
     # Resultado esperado
@@ -43,4 +45,5 @@ def test_reading_plan_group_news():
     with patch("tech_news.database.find_news", return_value=mock_news):
         result = ReadingPlanService.group_news_for_available_time(10)
         assert result == expected_result
+
 
