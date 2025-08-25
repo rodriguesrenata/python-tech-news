@@ -4,7 +4,7 @@ from collections import Counter
 
 # Requisito 10
 def top_5_categories():
-    # Busca todas as notícias no banco de dados, 
+    # Busca todas as notícias no banco de dados,
     # pegando apenas o campo "category"
     news = db.news.find({}, {"category": 1, "_id": 0})
     # Extraímos as cat das notícias, verifi se a chave "category" existe
